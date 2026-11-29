@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Lostly — найдём то, что потерялось</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Lostly, главная">
+      <span class="brand-mark">L</span><span>lostly</span>
+    </a>
+    <nav class="nav">
+      <a href="#feed">Объявления</a>
+      <a href="#how">Как это работает</a>
+    </nav>
+    <button class="button button-primary header-cta" id="openCreateTop">＋ Добавить объявление</button>
+    <button class="mobile-menu" id="mobileAdd" aria-label="Добавить объявление">＋</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Сообщество, которое помогает</div>
+        <h1>Потерялось?<br><span>Найдём вместе.</span></h1>
+        <p>Публикуй найденные вещи, ищи свои и помогай другим. Lostly соберёт объявления в одном месте и подскажет похожие совпадения.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="openCreateHero">＋ Разместить объявление</button>
+          <a class="button button-light" href="#feed">Найти вещь <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="trust-row">
+          <div class="avatar-stack"><span>М</span><span>А</span><span>И</span></div>
+          <span>Помогаем вещам возвращаться домой</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация поиска потерянных вещей">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-blob"></div>
+        <div class="floating-card card-keys"><span class="mini-icon yellow">⌁</span><div><b>Ключи найдены!</b><small>Главный корпус · 12:40</small></div><span class="check">✓</span></div>
+        <div class="object-tile headphones"><div class="headphone-shape"><i></i><i></i></div><span>Наушники</span></div>
+        <div class="object-tile bottle"><div class="bottle-shape"></div><span>Бутылка</span></div>
+        <div class="object-tile notebook"><div class="notebook-shape"></div><span>Блокнот</span></div>
+        <div class="floating-card card-match"><span class="sparkle">✦</span><div><b>Похоже на твоё</b><small>Совпадение по описанию</small></div><span class="match-score">92%</span></div>
+        <div class="hero-search-icon">⌕</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Статистика объявлений">
+      <div><strong id="statAll">0</strong><span>объявлений</span></div>
+      <div><strong id="statLost">0</strong><span>ищут владельца</span></div>
+      <div><strong id="statFound">0</strong><span>найдено вещей</span></div>
+      <div class="stats-note"><span class="sparkle">✦</span> Каждая находка — маленькая победа</div>
+    </section>
+
+    <section class="feed-section" id="feed">
+      <div class="section-heading">
+        <div><div class="eyebrow">Доска объявлений</div><h2>Давай найдём это</h2><p>Посмотри, что потеряли или нашли рядом.</p></div>
+        <button class="button button-primary desktop-create" id="openCreateFeed">＋ Создать объявление</button>
+      </div>
+
+      <div class="search-panel">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Например, чёрный кошелёк..." autocomplete="off"><kbd>↵</kbd></label>
+        <label class="select-wrap"><span class="sr-only">Категория</span><select id="categoryFilter"><option value="all">Все категории</option><option>Электроника</option><option>Документы</option><option>Ключи</option><option>Одежда и аксессуары</option><option>Сумки и кошельки</option><option>Учёба</option><option>Другое</option></select></label>
+      </div>
+      <div class="filter-row">
+        <div class="segmented" role="group" aria-label="Тип объявлений">
+          <button class="segment active" data-type="all">Все объявления <span id="countAll">0</span></button>
+          <button class="segment" data-type="lost">Потеряно <span id="countLost">0</span></button>
+          <button class="segment" data-type="found">Найдено <span id="countFound">0</span></button>
+        </div>
+        <label class="sort-wrap">Сортировка <select id="sortSelect"><option value="new">Сначала новые</option><option value="match">Сначала совпадения</option></select></label>
+      </div>
+      <div id="matchNotice" class="match-notice hidden"><span>✦</span><div><b>Нашли похожие объявления</b><p>Мы сравнили текст, категорию и место. Проверь возможные совпадения ниже.</p></div><button id="dismissNotice" aria-label="Скрыть">×</button></div>
+      <div id="cardsGrid" class="cards-grid"></div>
+      <div id="emptyState" class="empty-state hidden"><div class="empty-illustration">⌕</div><h3>Пока ничего не найдено</h3><p>Попробуй изменить запрос или фильтры — или добавь своё объявление.</p><button class="button button-primary" id="emptyCreate">＋ Добавить объявление</button></div>
+      <div class="feed-footnote"><span class="info-icon">i</span> Совпадения — это подсказки, а не подтверждение владельца. Всегда проверяй детали перед передачей вещи.</div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="eyebrow">Просто и по-человечески</div><h2>Три шага до встречи</h2>
+      <div class="how-grid">
+        <article class="how-card"><div class="how-number">01</div><div class="how-icon purple">↗</div><h3>Расскажи о вещи</h3><p>Опиши, что потерял или нашёл, добавь место и фото.</p></article>
+        <article class="how-card"><div class="how-number">02</div><div class="how-icon mint">✦</div><h3>Найди совпадение</h3><p>Поиск поможет сопоставить объявления по описанию и категории.</p></article>
+        <article class="how-card"><div class="how-number">03</div><div class="how-icon peach">♡</div><h3>Верни владельцу</h3><p>Свяжись через указанный способ и уточни детали вещи.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">L</span><span>lostly</span></a><span>Меньше потерянного. Больше найденного.</span><span>Учебный прототип · 2026</span></footer>
+
+  <div class="modal-backdrop hidden" id="createModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header"><div><div class="eyebrow">Новое объявление</div><h2 id="modalTitle">Что случилось?</h2></div><button class="icon-button" id="closeModal" aria-label="Закрыть">×</button></div>
+      <form id="listingForm">
+        <div class="type-picker"><label class="type-option"><input type="radio" name="type" value="lost" checked><span><b>Я потерял(а)</b><small>Ищу свою вещь</small></span></label><label class="type-option"><input type="radio" name="type" value="found"><span><b>Я нашёл(ла)</b><small>Хочу вернуть владельцу</small></span></label></div>
+        <label class="field-label">Название вещи <span>*</span><input name="title" required maxlength="70" placeholder="Например, чёрный рюкзак"></label>
+        <div class="form-two"><label class="field-label">Категория <span>*</span><select name="category" required><option value="">Выбери категорию</option><option>Электроника</option><option>Документы</option><option>Ключи</option><option>Одежда и аксессуары</option><option>Сумки и кошельки</option><option>Учёба</option><option>Другое</option></select></label><label class="field-label">Дата <span>*</span><input type="date" name="date" required></label></div>
+        <label class="field-label">Где это произошло? <span>*</span><input name="location" required maxlength="100" placeholder="Например, корпус 3, библиотека"></label>
+        <label class="field-label">Описание <textarea name="description" rows="3" maxlength="500" placeholder="Цвет, марка и другие приметы..."></textarea></label>
+        <label class="field-label">Контакт для связи <span>*</span><input name="contact" required maxlength="100" placeholder="Telegram @username или email"></label>
+        <label class="upload-zone" id="uploadZone"><input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden><span class="upload-symbol">＋</span><b>Добавить фотографию</b><small>JPG, PNG или WEBP · до 3 МБ</small><img id="photoPreview" class="photo-preview hidden" alt="Предпросмотр фотографии"><span id="uploadName" class="upload-name"></span></label>
+        <div class="form-note"><span>🔒</span> Не публикуй паспортные данные, адрес проживания или другие чувствительные сведения.</div>
+        <div class="form-actions"><button type="button" class="button button-light" id="cancelCreate">Отмена</button><button type="submit" class="button button-primary">Опубликовать объявление <span>→</span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal detail-modal"><div class="modal-header"><div><div class="eyebrow">Объявление</div><h2 id="detailTitle">Детали вещи</h2></div><button class="icon-button" id="closeDetail" aria-label="Закрыть">×</button></div><div id="detailContent"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

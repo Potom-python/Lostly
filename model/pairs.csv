@@ -1,0 +1,67 @@
+example,text,color,shape,place,match
+same charger photo and description,0.84,0.98,0.96,1,1
+same charger with changed exposure,0.52,0.86,0.85,1,1
+same charger from neighboring building,0.90,0.86,0.78,-1,1
+power adapter and charger synonyms,0.76,0,0,1,1
+singular and plural keys,0.78,0,0,0,1
+tablet with a distinctive mark,0.92,0,0,-1,1
+notebook color and sticker,0.82,0,0,1,1
+matching words without specified location,0.84,0,0,0,1
+closure of a blue umbrella,0.75,0,0,0,1
+specific serial number,0.95,0,0,0,1
+unusual charger model,0.86,0,0,1,1
+matching photograph only,0,0.99,0.98,0,1
+photo only smaller crop,0,0.89,0.89,0,1
+same photograph warmer,0,0.77,0.92,0,1
+same photo with location,0,0.82,0.88,1,1
+same photo with cross-building report,0,0.88,0.95,-1,1
+same image and generic word,0.22,0.84,0.89,0,1
+same item low contrast,0.41,0.75,0.74,0,1
+same object minor shift,0.35,0.88,0.74,1,1
+matching brand and type different colors,0.78,0.32,0.76,0,1
+matched description with photo missing,0.70,0,0,1,1
+matched description short query,0.63,0,0,0,1
+matched description older building,0.73,0,0,-1,1
+several moderate signals,0.46,0.68,0.61,1,1
+combination of weak photo and text,0.39,0.73,0.68,1,1
+matching object with neutral color,0.43,0.89,0.76,0,1
+same campus unrelated object,0,0,0,1,0
+unrelated description and place,0,0,0,-1,0
+no comparable signals,0,0,0,0,0
+only generic color word,0.24,0,0,0,0
+only generic color word same building,0.25,0,0,1,0
+partial accessory name,0.31,0,0,-1,0
+generic description same building,0.40,0,0,1,0
+same room and one shared word,0.34,0,0,1,0
+common word no photo,0.40,0,0,0,0
+different objects dark gray,0,0.91,0.32,0,0
+same table different objects,0,0.87,0.31,1,0
+same frame border,0,0.45,0.64,0,0
+different objects with common color,0.18,0.88,0.29,1,0
+both photos bright backgrounds,0,0.90,0.22,1,0
+similar outline different appearance,0,0.28,0.75,0,0
+photo clutter,0.05,0.69,0.52,0,0
+same case different label,0.14,0.84,0.52,1,0
+background bright foreground different,0,0.79,0.47,0,0
+different accessories with subject color,0.22,0.76,0.43,-1,0
+same generic category different type,0.37,0.56,0.30,1,0
+generic text plus weak visual,0.32,0.63,0.45,0,0
+line patterns on different items,0,0.66,0.60,0,0
+low overlap weak color shape,0.21,0.58,0.54,1,0
+single common term across buildings,0.35,0.52,0.37,-1,0
+different objects in same room,0.15,0.71,0.43,1,0
+same color and place different shapes,0,0.98,0.22,1,0
+nearby plausible campus card,0.57,0.72,0.66,1,1
+remote similar charger other details,0.57,0.72,0.66,-1,0
+nearby matching notebook at pickup,0.55,0.68,0.65,1,1
+remote similar notebook at pickup,0.55,0.68,0.65,-1,0
+same building similar pencil case,0.58,0.62,0.70,1,1
+different building similar pencil case,0.58,0.62,0.70,-1,0
+same building partial but specific description,0.62,0,0,1,1
+different building partial common description,0.62,0,0,-1,0
+color pattern confirms textured fabric,0.21,0.91,0.68,1,1
+different color on visually similar fabric,0.21,0.24,0.68,1,0
+color pattern confirms glasses case,0.31,0.88,0.65,0,1
+different color on visually similar case,0.31,0.30,0.65,0,0
+same-colored details and outline,0.30,0.89,0.65,0,1
+same outline with unrelated colors,0.30,0.25,0.65,0,0

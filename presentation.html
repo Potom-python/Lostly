@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lostly — защита курсового проекта</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --dark: #11362c;
+      --green: #15614d;
+      --ink: #142d28;
+      --muted: #4a6359;
+      --paper: #f5f8f2;
+      --line: #c9dad0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 20px/1.4 system-ui, sans-serif;
+      color: var(--ink);
+      background: #e6efe8;
+    }
+    a { color: var(--green); }
+    .deck { margin: 0 auto; padding: 26px 24px 104px; max-width: 1240px; }
+    .slide {
+      display: grid;
+      align-content: center;
+      min-height: min(720px, calc(100dvh - 120px));
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(28px, 6vw, 88px);
+      margin: 0 0 16px;
+    }
+    [hidden] { display: none; }
+    .cover { background: var(--dark); color: #edf7ed; }
+    .cover .section-label { color: #bcdcc6; }
+    .section-label { margin: 0 0 16px; color: var(--green); font-size: 16px; font-weight: 700; }
+    h1, h2, h3 { margin: 0 0 16px; line-height: 1.08; letter-spacing: -0.025em; }
+    h1 { font-size: clamp(58px, 10vw, 112px); }
+    h2 { font-size: clamp(33px, 5vw, 60px); }
+    h3 { font-size: 23px; }
+    p { margin: 0 0 16px; }
+    .lede { font-size: clamp(22px, 3vw, 32px); max-width: 780px; }
+    .cover .lede { color: #e4efe5; }
+    .details { color: var(--muted); margin-bottom: 0; }
+    .cover .details { color: #d0e8d8; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vw, 44px); align-items: center; }
+    .split > * { min-width: 0; }
+    figure { margin: 0; }
+    figure img { max-width: 100%; display: block; border: 1px solid var(--line); border-radius: 12px; }
+    figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
+    ol, ul { margin: 0 0 20px; padding-left: 26px; }
+    li { margin: 0 0 9px; }
+    .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 14px 0 24px; }
+    .team > div { padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
+    .team p { margin: 0; }
+    .group { color: var(--green); font-size: 16px; }
+    .quick-link { margin-top: 4px; display: inline-block; font-weight: 650; }
+    nav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      background: #edf5ec;
+      border-top: 1px solid var(--line);
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 13px;
+      background: #ffffff;
+      color: var(--dark);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.52; cursor: default; }
+    :focus-visible { outline: 3px solid #d78a06; outline-offset: 3px; }
+    @media (max-width: 650px) {
+      .deck { padding-inline: 12px; }
+      .split, .team { grid-template-columns: 1fr; }
+      .slide { min-height: auto; }
+    }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      body { background: #ffffff; font-size: 16px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck { max-width: none; padding: 0; }
+      .slide, .slide[hidden] {
+        display: grid; min-height: 185mm; border-radius: 0; margin: 0;
+        padding: 13mm; break-after: page; page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      h1 { font-size: 76px; } h2 { font-size: 47px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide cover" aria-labelledby="slide1">
+      <p class="section-label">Бюро находок МАИ</p>
+      <h1 id="slide1">Lostly</h1>
+      <p class="lede">Поиск потерянных вещей по фото, описанию и месту</p>
+      <p>Зарядка осталась в корпусе № 3. Объявление о находке могло попасть в чат другой группы.</p>
+      <p class="details">Курсовой проект по фундаментальной информатике · Институт № 8</p>
+    </section>
+
+    <section class="slide" aria-labelledby="slide2">
+      <h2 id="slide2">От примет к объявлению</h2>
+      <div class="split">
+        <div>
+          <ol>
+            <li>Укажите, потеряли вы вещь или нашли.</li>
+            <li>Загрузите фото, опишите вещь или выберите корпус.</li>
+            <li>Сверьте приметы в подходящей карточке и свяжитесь с автором.</li>
+          </ol>
+          <a class="quick-link" href="index.html" target="_blank" rel="noopener">Открыть Lostly и нажать «Пример поиска»</a>
+        </div>
+        <figure>
+          <img src="evidence/photo-query.png" alt="Учебная иллюстрация белого зарядного устройства USB-C">
+          <figcaption>Снимок для демонстрации поиска по фото</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide3">
+      <h2 id="slide3">Контрольный поиск по фото</h2>
+      <figure>
+        <img src="evidence/photo-check.png" alt="По изменённому снимку найдена учебная карточка зарядки USB-C. Карточка студенческого билета отсеяна.">
+      </figure>
+    </section>
+
+    <section class="slide" aria-labelledby="slide4">
+      <h2 id="slide4">Что сравнивает Lostly</h2>
+      <div class="split">
+        <div>
+          <h3>Признаки пары</h3>
+          <ul>
+            <li>Слова и распространённые названия вещей</li>
+            <li>Цвет и контуры снимков</li>
+            <li>Корпус пропажи или находки</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Проверенные сценарии</h3>
+          <p>Раздельный и совместный поиск, сохранение записи, фильтры и возврат вещи.</p>
+          <p class="details">Модель обучена на 66 учебных парах признаков. Прогоны выполнены на стенде с имитацией браузерного хранилища.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide5">
+      <h2 id="slide5">ИИ, скиллы и MCP</h2>
+      <div class="split">
+        <div>
+          <p>VS Code Agent и Qwen3 8B применялись в исходной версии. Codex использован при доработке и проверке Lostly 2.0.</p>
+          <p>Требования → интерфейс → реализация → проверка</p>
+          <p class="details">DeepWiki помогал изучать локальный API Ollama. Скриншот команды показывает запрос и ответ.</p>
+        </div>
+        <figure>
+          <img src="evidence/mcp-deepwiki.png" alt="Конфигурация MCP и ответ DeepWiki в VS Code">
+          <figcaption>Материал команды. Развёрнутый журнал вызова нужно показать на защите.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="slide6">
+      <h2 id="slide6">Команда и результаты</h2>
+      <div class="team">
+        <div><h3>Тимофей</h3><p class="group">М8О-104БВ-26</p><p>Требования, настройка ИИ и MCP</p></div>
+        <div><h3>Артём</h3><p class="group">М8О-104БВ-26</p><p>Интерфейс и прототип</p></div>
+        <div><h3>Иван</h3><p class="group">М8О-103БВ-26</p><p>Учебные данные, проверка и отчёт</p></div>
+      </div>
+      <p>Получился автономный прототип с подбором по трём видам признаков.</p>
+      <p class="details">Пилот с будущими пользователями нужен для оценки точности и времени поиска.</p>
+    </section>
+  </main>
+  <nav aria-label="Переход между слайдами" hidden>
+    <button type="button" id="previous">Назад</button>
+    <span id="position" role="status"></span>
+    <button type="button" id="next">Далее</button>
+  </nav>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    let current = 0;
+    function show(index) {
+      if (index < 0 || index >= slides.length) return;
+      current = index;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      document.getElementById('position').textContent = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      window.scrollTo(0, 0);
+    }
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    document.querySelector('nav').hidden = false;
+    show(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lostly — бюро находок МАИ</title>
+  <style>
+    :root {
+      --blue: #125746;
+      --blue-dark: #103d35;
+      --soft: #e6f3eb;
+      --bg: #f3f6f1;
+      --paper: #ffffff;
+      --ink: #142d28;
+      --muted: #4c625a;
+      --line: #d9e4db;
+      --green: #19683f;
+      --green-bg: #eaf7ef;
+      --amber: #8a5300;
+      --amber-bg: #fff6df;
+      --red: #b42318;
+      --red-bg: #fef3f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #edab00;
+      outline-offset: 2px;
+    }
+
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--soft);
+      border: 1px solid #b7d7c6;
+      color: var(--blue-dark);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .user-pill.guest {
+      background: var(--bg);
+      border-color: var(--line);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--soft);
+      border-color: #b7d7c6;
+    }
+
+    .btn-blue-sm {
+      background: var(--blue);
+      color: #fff;
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-blue-sm:hover {
+      background: var(--blue-dark);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .stat-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(310px, 350px);
+      gap: 22px;
+      padding-bottom: 44px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .author-hint {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .guest-lock-box {
+      background: var(--soft);
+      border: 1px solid #b7d7c6;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .guest-lock-box p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .guest-lock-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field input[type="file"] {
+      padding: 7px 9px;
+      font-size: 13px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .field-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 66px;
+    }
+
+    .photo-preview-box {
+      margin-top: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .photo-preview-box[hidden] {
+      display: none;
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .photo-preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .type-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--bg);
+    }
+
+    .type-option:has(input:checked) {
+      background: var(--soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .type-option input {
+      width: auto;
+      margin: 0;
+    }
+
+    .error-box {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecdca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .error-box[hidden] {
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .filters-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filters-row input,
+    .filters-row select {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .status-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .items-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .item-card.returned {
+      opacity: 0.85;
+      background: #f9fbf8;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .badge-lost {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .badge-found {
+      background: var(--soft);
+      color: var(--blue);
+    }
+
+    .badge-returned {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge-loc {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 600;
+    }
+
+    .badge-mine {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      font-weight: 700;
+    }
+
+    .item-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .item-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .item-body-grid.has-photo {
+      grid-template-columns: minmax(0, 1fr) 190px;
+    }
+
+    .item-text-col {
+      display: grid;
+      gap: 6px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .item-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .item-photo-btn {
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+    }
+
+    .item-photo-btn:hover {
+      border-color: var(--blue);
+    }
+
+    .item-photo {
+      width: 100%;
+      height: 122px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .meta-col {
+      display: grid;
+      gap: 2px;
+    }
+
+    .contact-text {
+      font-size: 13px;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .author-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-action {
+      border: 1px solid #b7e4c7;
+      background: var(--green-bg);
+      color: var(--green);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: #d7f2e1;
+    }
+
+    .btn-action.reopen {
+      border-color: var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .btn-delete {
+      border: 1px solid #fecdca;
+      background: var(--red-bg);
+      color: var(--red);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover {
+      background: #fee4e2;
+    }
+
+    .lock-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+    }
+
+    .modal-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      width: calc(100% - 24px);
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-card::backdrop {
+      background: rgba(12, 35, 30, 0.58);
+    }
+
+    .photo-modal-card {
+      max-width: 720px;
+      padding: 18px;
+    }
+
+    .photo-modal-img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h2 {
+      margin: 0;
+      font-size: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-close {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      border: 0;
+      background: transparent;
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--paper);
+      color: var(--blue);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .demo-quick-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .demo-quick-box p {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .demo-quick-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .demo-chip {
+      background: var(--soft);
+      border: 1px solid #b7d7c6;
+      color: var(--blue-dark);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .demo-chip:hover {
+      background: #d2e9db;
+    }
+
+    body > footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 16px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      z-index: 60;
+    }
+
+    #toast[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .item-body-grid.has-photo {
+        grid-template-columns: 1fr;
+      }
+      .item-photo {
+        height: 170px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 12px;
+      }
+      .stats-bar {
+        gap: 6px;
+      }
+      .stat-card { padding: 10px; }
+      .stat-card b { font-size: 20px; }
+      .filters-row {
+        grid-template-columns: 1fr;
+      }
+      .panel, .filters-panel, .item-card {
+        padding: 15px;
+      }
+    }
+    [hidden] { display: none !important; }
+
+    .brand > div:last-child, .panel, .main-grid > section, .item-card, .item-text-col,
+    .filters-row > div, .meta-col { min-width: 0; }
+
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid #edab00; outline-offset: 3px; }
+    button:disabled { opacity: 0.65; cursor: wait; }
+
+    .logo-badge {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      padding: 0;
+      border-radius: 12px;
+    }
+
+    .heading-inline, .match-actions, .match-result-heading, .match-reasons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .heading-inline, .match-result-heading { justify-content: space-between; }
+    .heading-inline h2, .match-result-heading h3 { margin: 0; }
+
+    .match-panel {
+      background: #f8fbf6;
+      margin-bottom: 18px;
+      border-color: #bfd8ca;
+    }
+    .match-panel h2 { font-size: clamp(22px, 3vw, 29px); line-height: 1.16; }
+    .match-intro { margin: 5px 0 16px; color: var(--muted); }
+    .match-form { margin: 0; }
+
+    .type-field {
+      border: 0;
+      padding: 0;
+      margin-inline: 0;
+      min-width: 0;
+    }
+    .type-field legend { font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 5px; }
+    .type-field .type-option { display: flex; margin: 0; }
+    .type-field .type-option input { width: auto; }
+
+    .match-inputs {
+      display: grid;
+      gap: 0 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .match-desc { grid-column: 1 / -1; }
+    .match-inputs .field input[type="file"] { min-width: 0; }
+    .match-actions .btn-primary { width: auto; min-height: 42px; }
+    .match-photo-preview { grid-column: 1 / -1; }
+    .match-photo-preview img { width: auto; max-width: 100%; max-height: 106px; object-fit: contain; }
+    .photo-preview-box img { object-fit: contain; }
+    .match-message { color: var(--muted); margin: 12px 0 0; }
+    .match-result-heading { margin: 20px 0 10px; }
+    .match-reasons {
+      font-size: 13px;
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--blue-dark);
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    #matchList .item-card { padding: 14px; }
+    #matchHeading:focus { outline: 2px solid var(--blue); outline-offset: 5px; }
+    .catalog-title { margin: 0 0 8px; font-size: 19px; }
+    .catalog-label { display: block; font-size: 12px; font-weight: 650; margin-bottom: 4px; }
+    .header-inner { gap: 12px; }
+    .user-pill, .author-text, .badge, .author-hint { overflow-wrap: anywhere; }
+    .local-label { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .publish-panel { grid-column: 2; grid-row: 1; }
+    .search-column { grid-column: 1; grid-row: 1; }
+    .publication-link { font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 860px) {
+      .publish-panel, .search-column { grid-column: auto; grid-row: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner { padding: 12px; }
+      .header-actions { gap: 5px; }
+      .match-inputs { grid-template-columns: 1fr; }
+      .match-actions .btn-primary { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-badge" aria-hidden="true">L</div>
+        <div>
+          <h1>Lostly</h1>
+          <p class="subtitle">Бюро находок МАИ</p>
+        </div>
+      </div>
+      <div class="header-actions" id="headerAccountArea"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <noscript><p>Включите JavaScript, чтобы пользоваться каталогом и поиском.</p></noscript>
+    <section class="stats-bar" aria-label="Сводка по объявлениям">
+      <div class="stat-card">
+        <b id="statTotal">0</b>
+        <span>Всего объявлений</span>
+      </div>
+      <div class="stat-card">
+        <b id="statActive">0</b>
+        <span>Активные</span>
+      </div>
+      <div class="stat-card">
+        <b id="statReturned">0</b>
+        <span>Возвращено</span>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="search-column" aria-label="Поиск и каталог">
+        <section class="panel match-panel" aria-labelledby="matchHeading">
+          <div class="heading-inline">
+            <h2 id="matchHeading" tabindex="-1">Найти совпадения</h2>
+            <button type="button" class="btn-secondary" id="tryExample">Пример поиска</button>
+          </div>
+          <p class="match-intro">Укажите приметы, добавьте фото или выберите корпус.</p>
+          <form id="matchForm" class="match-form" novalidate>
+            <fieldset class="field type-field">
+              <legend>Что произошло</legend>
+              <div class="type-switch">
+                <label class="type-option"><input type="radio" name="matchType" value="lost" checked>Я потерял</label>
+                <label class="type-option"><input type="radio" name="matchType" value="found">Я нашёл</label>
+              </div>
+            </fieldset>
+            <div class="match-inputs">
+              <div class="field match-desc">
+                <label for="matchDesc">Описание вещи</label>
+                <textarea id="matchDesc" maxlength="330" placeholder="Цвет, модель, приметы или номер аудитории"></textarea>
+              </div>
+              <div class="field">
+                <label for="matchBuilding">Корпус или место</label>
+                <select id="matchBuilding"><option value="">Не указано</option></select>
+              </div>
+              <div class="field">
+                <label for="matchPhoto">Фото для сравнения</label>
+                <input id="matchPhoto" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="matchPhotoHint">
+                <span class="field-note" id="matchPhotoHint">JPG, PNG или WebP до 15 МБ</span>
+              </div>
+              <div class="field photo-preview-box match-photo-preview" id="matchPreview" hidden>
+                <img id="matchPreviewImg" alt="Фото для сравнения">
+                <div class="photo-preview-bar">
+                  <span id="matchPreviewInfo" role="status"></span>
+                  <button type="button" class="btn-delete" id="removeMatchPhoto">Убрать файл</button>
+                </div>
+              </div>
+            </div>
+            <p class="error-box" id="matchError" role="alert" hidden></p>
+            <div class="match-actions">
+              <button type="submit" class="btn-primary" id="matchButton">Подобрать совпадения</button>
+              <button type="button" class="btn-secondary" id="clearMatch">Очистить</button>
+              <a href="#publish" class="publication-link">Новое объявление</a>
+            </div>
+          </form>
+          <p class="match-message" id="matchMessage" role="status" hidden></p>
+          <div id="matchResults" hidden>
+            <div class="match-result-heading">
+              <h3>Возможные совпадения</h3>
+              <span id="matchCount"></span>
+            </div>
+            <div class="items-list" id="matchList"></div>
+          </div>
+        </section>
+
+        <div class="filters-panel" id="catalog">
+          <h2 class="catalog-title">Каталог объявлений</h2>
+          <div class="filters-row">
+            <div>
+              <label for="searchInput" class="catalog-label">Поиск по каталогу</label>
+              <input type="search" id="searchInput" placeholder="Название, приметы, категория или автор">
+            </div>
+            <div>
+              <label for="filterBuilding" class="catalog-label">Фильтр по корпусу</label>
+              <select id="filterBuilding">
+                <option value="all">Все корпуса МАИ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-tabs" role="group" aria-label="Фильтр по статусу">
+            <button type="button" class="tab-btn active" data-status="all">Все</button>
+            <button type="button" class="tab-btn" data-status="lost">Потеряно</button>
+            <button type="button" class="tab-btn" data-status="found">Найдено</button>
+            <button type="button" class="tab-btn" data-status="returned">Возвращено</button>
+            <button type="button" class="tab-btn" data-status="mine">Мои объявления</button>
+          </div>
+        </div>
+
+        <div class="items-list" id="itemsList"></div>
+      </section>
+
+      <section class="panel publish-panel" id="publish" aria-labelledby="formHeading">
+        <h2 id="formHeading">Новое объявление</h2>
+        <p class="author-hint" id="authorHint"></p>
+        <p class="local-label">Данные видны в этом браузере. Для демонстрации используйте вымышленные контакты.</p>
+
+        <div id="guestLockBox" class="guest-lock-box" hidden>
+          <p>Чтобы опубликовать объявление о потере или находке, прикрепить фото и управлять статусом, войдите в локальный аккаунт или зарегистрируйтесь.</p>
+          <div class="guest-lock-actions">
+            <button type="button" class="btn-blue-sm" id="guestLoginBtn">Войти</button>
+            <button type="button" class="btn-secondary" id="guestRegisterBtn">Регистрация</button>
+          </div>
+        </div>
+
+        <form id="itemForm" novalidate>
+          <fieldset class="field type-field">
+            <legend>Тип объявления *</legend>
+            <div class="type-switch">
+              <label class="type-option">
+                <input type="radio" name="itemType" value="lost" checked>
+                <span>Потерял</span>
+              </label>
+              <label class="type-option">
+                <input type="radio" name="itemType" value="found">
+                <span>Нашёл</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="titleInput">Название вещи * (до 80 символов)</label>
+            <input type="text" id="titleInput" maxlength="80" placeholder="Например: Студенческий билет или флешка" required>
+          </div>
+
+          <div class="field">
+            <label for="buildingSelect">Корпус или место в МАИ *</label>
+            <select id="buildingSelect" required>
+              <option value="">Выберите место</option>
+              <option value="ГУК (Главный учебный корпус)">ГУК (Главный учебный корпус)</option>
+              <option value="Корпус № 3">Корпус № 3</option>
+              <option value="Корпус № 6">Корпус № 6</option>
+              <option value="Корпус № 24">Корпус № 24</option>
+              <option value="Библиотека МАИ">Библиотека МАИ</option>
+              <option value="Столовая / буфет">Столовая / буфет</option>
+              <option value="ФОК / общежитие">ФОК / общежитие</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="categorySelect">Категория</label>
+            <select id="categorySelect">
+              <option value="Документы и пропуска">Документы и пропуска</option>
+              <option value="Электроника и зарядки">Электроника и зарядки</option>
+              <option value="Конспекты и учёба">Конспекты и учёба</option>
+              <option value="Одежда и аксессуары">Одежда и аксессуары</option>
+              <option value="Ключи и мелочи">Ключи и мелочи</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="descInput">Описание и особые приметы</label>
+            <textarea id="descInput" maxlength="240" placeholder="Аудитория, цвет, наклейки, где именно оставили или нашли"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="photoInput">Фотография вещи (необязательно)</label>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+            <span class="field-note">JPG, PNG или WebP до 15 МБ. Длинная сторона снимка уменьшается до 640 px.</span>
+            <div class="photo-preview-box" id="photoPreviewBox" hidden>
+              <img id="photoPreviewImg" alt="Предпросмотр прикреплённого фото">
+              <div class="photo-preview-bar">
+                <span id="photoPreviewInfo" role="status"></span>
+                <button type="button" class="btn-delete" id="removePhotoBtn">Убрать фото</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactInput">Контакт для связи *</label>
+            <input type="text" id="contactInput" maxlength="80" placeholder="Например: @mai_student_demo" required>
+          </div>
+
+          <div class="error-box" id="formError" role="alert" hidden></div>
+
+          <button type="submit" class="btn-primary" id="publishButton">Опубликовать объявление</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Курсовой проект · Институт № 8 МАИ · Фундаментальная информатика</span>
+      <span>Команда: Тимофей (М8О-104БВ-26), Артём (М8О-104БВ-26), Иван (М8О-103БВ-26)</span>
+    </div>
+  </footer>
+
+  <!-- Модальное окно входа и регистрации -->
+  <dialog id="authModal" class="modal-card" aria-labelledby="authModalTitle">
+    <div>
+      <div class="modal-top">
+        <h2 id="authModalTitle">Локальный аккаунт Lostly</h2>
+        <button type="button" class="modal-close" id="closeAuthModalBtn" aria-label="Закрыть окно">&times;</button>
+      </div>
+
+      <div class="auth-tabs" role="group" aria-label="Вход и регистрация">
+        <button type="button" class="auth-tab active" id="tabLogin" data-auth-tab="login">Вход</button>
+        <button type="button" class="auth-tab" id="tabRegister" data-auth-tab="register">Регистрация</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginInput">Логин *</label>
+          <input type="text" id="loginInput" autocomplete="username" placeholder="Например: timofey" required>
+        </div>
+        <div class="field">
+          <label for="loginPassInput">Пароль *</label>
+          <input type="password" id="loginPassInput" autocomplete="current-password" placeholder="Введите пароль" required>
+        </div>
+        <div class="error-box" id="loginError" role="alert" hidden></div>
+        <button type="submit" class="btn-primary">Войти в аккаунт</button>
+
+        <div class="demo-quick-box">
+          <p>Быстрый демо-вход в предустановленные аккаунты (пароль <code>1234</code>):</p>
+          <div class="demo-quick-btns">
+            <button type="button" class="demo-chip" data-demo-login="timofey">Тимофей</button>
+            <button type="button" class="demo-chip" data-demo-login="artem">Артём</button>
+            <button type="button" class="demo-chip" data-demo-login="ivan">Иван</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" novalidate hidden>
+        <div class="field">
+          <label for="regNameInput">Имя и фамилия *</label>
+          <input type="text" id="regNameInput" maxlength="60" placeholder="Например: Мария Соколова" required>
+        </div>
+        <div class="field">
+          <label for="regGroupInput">Учебная группа МАИ *</label>
+          <input type="text" id="regGroupInput" maxlength="25" placeholder="Например: М8О-104БВ-26" required>
+        </div>
+        <div class="field">
+          <label for="regContactInput">Контакт по умолчанию *</label>
+          <input type="text" id="regContactInput" maxlength="60" placeholder="Например: @maria_mai" required>
+        </div>
+        <div class="field">
+          <label for="regLoginInput">Логин * (не менее 3 символов)</label>
+          <input type="text" id="regLoginInput" maxlength="30" autocomplete="username" placeholder="Например: maria_s" required>
+        </div>
+        <div class="field">
+          <label for="regPassInput">Пароль * (не менее 4 символов)</label>
+          <input type="password" id="regPassInput" maxlength="50" autocomplete="new-password" placeholder="Минимум 4 символа" required>
+        </div>
+        <div class="field">
+          <label for="regPassConfirmInput">Повторите пароль *</label>
+          <input type="password" id="regPassConfirmInput" maxlength="50" autocomplete="new-password" placeholder="Повторите пароль" required>
+        </div>
+        <div class="error-box" id="registerError" role="alert" hidden></div>
+        <button type="submit" class="btn-primary">Создать аккаунт и войти</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="photoModal" class="modal-card photo-modal-card" aria-labelledby="photoModalTitle">
+    <div>
+      <div class="modal-top">
+        <h2 id="photoModalTitle">Фотография вещи</h2>
+        <button type="button" class="modal-close" id="closePhotoModalBtn" aria-label="Закрыть фото">&times;</button>
+      </div>
+      <img id="photoModalImg" class="photo-modal-img" alt="Увеличенная фотография вещи">
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const USERS_KEY = 'mai_laf_users_v4';
+    const SESSION_KEY = 'mai_laf_session_v4';
+    const ITEMS_KEY = 'mai_laf_items_v4';
+
+    function hashPassword(raw) {
+      let h = 2166136261;
+      const salted = 'mai_campus_salt_' + String(raw);
+      for (let i = 0; i < salted.length; i++) {
+        h ^= salted.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    const DEFAULT_USERS = [
+      {
+        id: 'acc-timofey',
+        fullName: 'Тимофей',
+        group: 'М8О-104БВ-26',
+        contact: '@timofey_mai_demo',
+        login: 'timofey',
+        passwordHash: hashPassword('1234')
+      },
+      {
+        id: 'acc-artem',
+        fullName: 'Артём',
+        group: 'М8О-104БВ-26',
+        contact: '@artem_mai_demo',
+        login: 'artem',
+        passwordHash: hashPassword('1234')
+      },
+      {
+        id: 'acc-ivan',
+        fullName: 'Иван',
+        group: 'М8О-103БВ-26',
+        contact: '@ivan_mai_demo',
+        login: 'ivan',
+        passwordHash: hashPassword('1234')
+      }
+    ];
+
+    const DEMO_ITEMS = [
+      {
+        id: 'demo-1',
+        authorId: 'acc-timofey',
+        authorName: 'Тимофей (М8О-104БВ-26)',
+        type: 'found',
+        status: 'found',
+        title: 'Студенческий билет (Институт № 8)',
+        building: 'ГУК (Главный учебный корпус)',
+        category: 'Документы и пропуска',
+        desc: 'Найден на подоконнике возле 3-го этажа зоны Б после 2-й пары. Внутри читательский билет.',
+        contact: 'Telegram: @timofey_mai_demo (учебный пример)',
+        photo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNjQwIDMyMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzMjAiIGZpbGw9IiNlOGVmZmEiLz4KICA8cmVjdCB4PSIxMzAiIHk9IjU1IiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjIxMCIgcng9IjE2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNiZmQ0ZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjEzMCIgeT0iNTUiIHdpZHRoPSIzODAiIGhlaWdodD0iNDYiIHJ4PSIxNiIgZmlsbD0iIzE5NWZkYSIvPgogIDxyZWN0IHg9IjEzMCIgeT0iODUiIHdpZHRoPSIzODAiIGhlaWdodD0iMTYiIGZpbGw9IiMxOTVmZGEiLz4KICA8dGV4dCB4PSIzMjAiIHk9Ijg0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7QodCi0KPQlNCV0J3Qp9CV0KHQmtCY0Jkg0JHQmNCb0JXQoiDCtyDQnNCQ0Jg8L3RleHQ+CiAgPHJlY3QgeD0iMTU2IiB5PSIxMTgiIHdpZHRoPSI3NiIgaGVpZ2h0PSI5NiIgcng9IjgiIGZpbGw9IiNlZGY0ZmYiIHN0cm9rZT0iI2JmZDRmOCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMTk0IiBjeT0iMTUyIiByPSIxNiIgZmlsbD0iIzkzYjRmMCIvPgogIDxwYXRoIGQ9Ik0xNjggMTk4IEMxNjggMTc4LCAyMjAgMTc4LCAyMjAgMTk4IiBmaWxsPSIjOTNiNGYwIi8+CiAgPHJlY3QgeD0iMjUyIiB5PSIxMjYiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSIjZGNlM2VjIi8+CiAgPHJlY3QgeD0iMjUyIiB5PSIxNTIiIHdpZHRoPSIxNjUiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjZTZlY2Y1Ii8+CiAgPHJlY3QgeD0iMjUyIiB5PSIxNzYiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjZTZlY2Y1Ii8+CiAgPHRleHQgeD0iMjUyIiB5PSIyMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxOTVmZGEiPtCY0L3RgdGC0LjRgtGD0YIg4oSWIDggwrcg0KPRh9C10LHQvdGL0Lkg0L7QsdGA0LDQt9C10YY8L3RleHQ+Cjwvc3ZnPg==',
+        date: '2026-11-22'
+      },
+      {
+        id: 'demo-2',
+        authorId: 'acc-artem',
+        authorName: 'Артём (М8О-104БВ-26)',
+        type: 'lost',
+        status: 'lost',
+        title: 'Белое зарядное устройство USB-C 65W',
+        building: 'Корпус № 3',
+        category: 'Электроника и зарядки',
+        desc: 'Забыл в розетке у последнего ряда в аудитории 304 после практики по информатике.',
+        contact: 'Telegram: @artem_mai_demo (учебный пример)',
+        photo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNjQwIDMyMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzMjAiIGZpbGw9IiNmMWY1ZjkiLz4KICA8cGF0aCBkPSJNMzU1IDE2MCBDNDMwIDE2MCwgNDMwIDk1LCA0OTUgOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cmVjdCB4PSI0ODgiIHk9Ijg1IiB3aWR0aD0iMzIiIGhlaWdodD0iMjAiIHJ4PSI1IiBmaWxsPSIjY2JkNWUxIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjE3NSIgeT0iMTM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSIjY2JkNWUxIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjE3NSIgeT0iMTY4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSIjY2JkNWUxIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjIxOCIgeT0iMTAyIiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjExNiIgcng9IjE4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMyIvPgogIDx0ZXh0IHg9IjI4OSIgeT0iMTU2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMzM0MTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VU0ItQzwvdGV4dD4KICA8dGV4dCB4PSIyODkiIHk9IjE3OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42NVcgR2FOPC90ZXh0Pgo8L3N2Zz4=',
+        date: '2026-11-23'
+      },
+      {
+        id: 'demo-3',
+        authorId: 'acc-ivan',
+        authorName: 'Иван (М8О-103БВ-26)',
+        type: 'found',
+        status: 'found',
+        title: 'Тетрадь в синюю клетку по матанализу',
+        building: 'Библиотека МАИ',
+        category: 'Конспекты и учёба',
+        desc: 'Оставлена на столе в читальном зале, на обложке наклейка с самолётом.',
+        contact: 'Telegram: @ivan_mai_demo (учебный пример)',
+        photo: '',
+        date: '2026-11-23'
+      },
+      {
+        id: 'demo-4',
+        authorId: 'acc-timofey',
+        authorName: 'Тимофей (М8О-104БВ-26)',
+        type: 'lost',
+        status: 'lost',
+        title: 'Связка ключей с чёрным брелоком-карабином',
+        building: 'Корпус № 24',
+        category: 'Ключи и мелочи',
+        desc: 'Два ключа и магнитный ключ от домофона. Потерял по дороге от гардероба к выходу.',
+        contact: 'Telegram: @timofey_mai_demo (учебный пример)',
+        photo: '',
+        date: '2026-11-24'
+      },
+      {
+        id: 'demo-5',
+        authorId: 'acc-ivan',
+        authorName: 'Иван (М8О-103БВ-26)',
+        type: 'found',
+        status: 'returned',
+        title: 'Чёрный складной зонт',
+        building: 'Столовая / буфет',
+        category: 'Одежда и аксессуары',
+        desc: 'Висел на спинке стула у окна в обеденное время.',
+        contact: 'Возвращён владельцу (учебный пример)',
+        photo: '',
+        date: '2026-11-20'
+      },
+      {
+        id: 'demo-6',
+        authorId: 'acc-artem',
+        authorName: 'Артём (М8О-104БВ-26)',
+        type: 'lost',
+        status: 'lost',
+        title: 'Флешка Kingston 32 ГБ (серебристая)',
+        building: 'Корпус № 6',
+        category: 'Электроника и зарядки',
+        desc: 'На флешке лабораторные работы по программированию. Могла выпасть из пенала в 210 аудитории.',
+        contact: 'Telegram: @artem_mai_demo (учебный пример)',
+        photo: '',
+        date: '2026-11-24'
+      }
+    ];
+
+
+    // The coefficients are reproduced by model/train.py.
+    const MATCH_MODEL = { bias: -2.63011, text: 4.00810, color: 0.42789, shape: 1.96324, place: 0.54964 };
+    const PHOTO_SIDE = 48;
+    const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const demoPhotos = new Set(DEMO_ITEMS.map(item => item.photo).filter(Boolean));
+    const catalogSignatures = new Map();
+
+    function isValidImageDataUrl(url) {
+      return typeof url === 'string' && Boolean(url) && (
+        demoPhotos.has(url) || /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(url)
+      );
+    }
+
+    function openImage(src) {
+      const img = new Image();
+      img.src = src;
+      return img.decode().then(() => img);
+    }
+
+    function imageType(bytes) {
+      const signature = Array.from(bytes);
+      if (signature[0] === 255 && signature[1] === 216 && signature[2] === 255) return 'image/jpeg';
+      if ([137, 80, 78, 71, 13, 10, 26, 10].every((value, index) => signature[index] === value)) {
+        return 'image/png';
+      }
+      if (String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' &&
+          String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP') return 'image/webp';
+      return '';
+    }
+
+    async function compressImageFile(file) {
+      if (file.size > 15 * 1024 * 1024) {
+        throw new Error('Файл слишком большой. Максимум 15 МБ.');
+      }
+      const type = imageType(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+      if (!type || (IMAGE_TYPES.includes(file.type) && type !== file.type)) {
+        throw new Error('Выберите изображение JPG, PNG или WebP.');
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const img = await openImage(objectUrl);
+        const scale = Math.min(1, 640 / Math.max(img.naturalWidth, img.naturalHeight));
+        const width = Math.max(1, Math.round(img.naturalWidth * scale));
+        const height = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        return { dataUrl: canvas.toDataURL('image/jpeg', 0.76), width, height };
+      } catch {
+        throw new Error('Не удалось открыть изображение. Выберите другой файл.');
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    const stopWords = new Set((
+      'или это тот эта при под над около возле рядом там так тут где когда в во на ' +
+      'за для по у с со к из от до и а но не он она я мы что моя мой моя его ее как ' +
+      'была был были есть потерял потеряла нашел нашла найден забыл забыла вещь корпус'
+    ).split(' '));
+
+    function wordStem(word) {
+      // Common names used in campus advertisements.
+      if (/^(заряд\p{L}*|адаптер\p{L}*)$/u.test(word)) return 'зарядка';
+      if (/^фле[шс]\p{L}*$/u.test(word)) return 'флешка';
+      if (/^пропуск\p{L}*$/u.test(word)) return 'пропуск';
+      if (/^ключ\p{L}*$/u.test(word)) return 'ключ';
+      if (/^зонт\p{L}*$/u.test(word)) return 'зонт';
+      return word.replace(/^([а-я]{3,}?)(иями|ями|ами|ого|ему|ому|ыми|ими|ая|яя|ые|ие|ый|ий|ой|ом|ем|ах|ях|ов|ев|ам|ям|а|я|ы|и|у|ю|е|о)$/u, '$1');
+    }
+
+    function textTokens(text) {
+      const normalized = text.toLowerCase().normalize('NFKC').replaceAll('ё', 'е')
+        .replace(/блок[ -]+питания/gu, 'адаптер')
+        .replace(/флеш[ -]+накопител\p{L}*/gu, 'флешка');
+      const words = normalized.match(/[\p{L}\p{N}]+/gu) || [];
+      const tokens = new Map();
+      for (const word of words) {
+        if (word.length > 1 && !stopWords.has(word)) tokens.set(wordStem(word), word);
+      }
+      return tokens;
+    }
+
+    function compareText(query, item) {
+      const title = textTokens(item.title);
+      const details = textTokens(item.desc || '');
+      const common = [];
+      let overlap = 0;
+      for (const [stem, word] of query) {
+        if (title.has(stem)) {
+          common.push(word);
+          overlap += 1;
+        } else if (details.has(stem)) {
+          common.push(word);
+          overlap += 0.8;
+        }
+      }
+      return { score: query.size ? overlap / query.size : 0, common };
+    }
+
+    function normalizedVector(values) {
+      const norm = Math.hypot(...values);
+      return norm > 0 ? values.map(value => value / norm) : values;
+    }
+
+    function colorBin(red, green, blue, lightness) {
+      const value = Math.max(red, green, blue);
+      const range = value - Math.min(red, green, blue);
+      if (range < 20 || value < 32 || range / value < 0.16) {
+        return Math.floor(lightness / 52);
+      }
+      let hue;
+      if (value === red) hue = (green - blue) / range;
+      else if (value === green) hue = 2 + (blue - red) / range;
+      else hue = 4 + (red - green) / range;
+      return 5 + Math.floor(((hue + 6) % 6) * 2);
+    }
+
+    async function photoSignature(dataUrl) {
+      try {
+        const image = await openImage(dataUrl);
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = PHOTO_SIDE;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const scale = PHOTO_SIDE / Math.max(image.naturalWidth, image.naturalHeight);
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, PHOTO_SIDE, PHOTO_SIDE);
+        ctx.drawImage(image, (PHOTO_SIDE - width) / 2, (PHOTO_SIDE - height) / 2, width, height);
+        const pixels = ctx.getImageData(0, 0, PHOTO_SIDE, PHOTO_SIDE).data;
+        const luma = new Float32Array(PHOTO_SIDE * PHOTO_SIDE);
+        const color = new Float32Array(17);
+        for (let index = 0; index < luma.length; index++) {
+          const offset = index * 4;
+          const red = pixels[offset];
+          const green = pixels[offset + 1];
+          const blue = pixels[offset + 2];
+          const lightness = red * 0.299 + green * 0.587 + blue * 0.114;
+          luma[index] = lightness;
+          const bin = colorBin(red, green, blue, lightness);
+          color[bin] += bin === 4 ? 0.18 : 1;
+        }
+
+        // A small histogram of oriented gradients keeps approximate positions of edges.
+        const cells = 4;
+        const directions = 8;
+        const shape = new Float32Array(cells * cells * directions);
+        for (let y = 1; y < PHOTO_SIDE - 1; y++) {
+          for (let x = 1; x < PHOTO_SIDE - 1; x++) {
+            const index = y * PHOTO_SIDE + x;
+            const dx = luma[index + 1] - luma[index - 1];
+            const dy = luma[index + PHOTO_SIDE] - luma[index - PHOTO_SIDE];
+            const strength = Math.hypot(dx, dy);
+            if (strength < 12) continue;
+            const angle = ((Math.atan2(dy, dx) + Math.PI) % Math.PI) / Math.PI * directions;
+            const bin = Math.floor(angle);
+            const cell = (Math.floor(y * cells / PHOTO_SIDE) * cells +
+              Math.floor(x * cells / PHOTO_SIDE)) * directions;
+            shape[cell + bin] += strength * (1 - (angle - bin));
+            shape[cell + (bin + 1) % directions] += strength * (angle - bin);
+          }
+        }
+
+        if (shape.reduce((sum, value) => sum + value, 0) < 1500) return null;
+        return {
+          color: normalizedVector(color.map(Math.sqrt)),
+          shape: normalizedVector(shape.map(Math.sqrt))
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function similarity(left, right) {
+      return Math.min(1, left.reduce((sum, value, index) => sum + value * right[index], 0));
+    }
+
+    function signatureFor(item) {
+      if (!isValidImageDataUrl(item.photo)) return null;
+      if (!catalogSignatures.has(item.photo)) catalogSignatures.set(item.photo, photoSignature(item.photo));
+      return catalogSignatures.get(item.photo);
+    }
+
+    async function matchCandidate(query, queryPhoto, item) {
+      const samePlace = Boolean(query.building && item.building === query.building);
+      if (!query.tokens.size && !query.photo) {
+        return samePlace ? { item, score: 0, reasons: ['Тот же корпус или место'] } : null;
+      }
+
+      const text = compareText(query.tokens, item);
+      const itemPhoto = queryPhoto ? await signatureFor(item) : null;
+      const color = itemPhoto ? similarity(queryPhoto.color, itemPhoto.color) : 0;
+      const shape = itemPhoto ? similarity(queryPhoto.shape, itemPhoto.shape) : 0;
+      const textMatch = text.score >= 0.24;
+      const photoMatch = shape >= 0.68 && color >= 0.55;
+      const combinedMatch = text.score >= 0.16 && shape >= 0.55 && color >= 0.57;
+      if (!textMatch && !photoMatch && !combinedMatch) return null;
+
+      const place = query.building ? (samePlace ? 1 : -1) : 0;
+      const score = MATCH_MODEL.bias + MATCH_MODEL.text * text.score +
+        MATCH_MODEL.color * color + MATCH_MODEL.shape * shape + MATCH_MODEL.place * place;
+      if (score < -1.72) return null;
+
+      const reasons = [];
+      if (textMatch || combinedMatch) reasons.push('Общие приметы: ' + text.common.slice(0, 4).join(', '));
+      if (photoMatch || combinedMatch) reasons.push('Похожие фото');
+      if (query.building) reasons.push(samePlace ? 'Тот же корпус или место' : 'Другой корпус или место');
+      return { item, score, reasons };
+    }
+
+    const el = id => document.getElementById(id);
+    const [itemForm, matchForm, loginForm, registerForm, authModal, photoModal] = [
+      'itemForm', 'matchForm', 'loginForm', 'registerForm', 'authModal', 'photoModal'
+    ].map(el);
+    const [itemError, matchError, loginError, registerError] = [
+      'formError', 'matchError', 'loginError', 'registerError'
+    ].map(el);
+    const titleInput = el('titleInput');
+    const buildingSelect = el('buildingSelect');
+    const categorySelect = el('categorySelect');
+    const descInput = el('descInput');
+    const contactInput = el('contactInput');
+    const searchInput = el('searchInput');
+    const filterBuilding = el('filterBuilding');
+    const matchBuilding = el('matchBuilding');
+    const matchDesc = el('matchDesc');
+    const itemsList = el('itemsList');
+    const statusTabs = document.querySelectorAll('.tab-btn');
+    const buildingOptions = [...buildingSelect.options].slice(1);
+    for (const option of buildingOptions) {
+      filterBuilding.append(option.cloneNode(true));
+      matchBuilding.append(option.cloneNode(true));
+    }
+
+    function readList(key, fallback, isRecord) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed.filter(isRecord);
+        }
+      } catch {
+        // A fresh demonstration remains available if storage cannot be read.
+      }
+      return structuredClone(fallback);
+    }
+
+    function readUsers() {
+      return readList(USERS_KEY, DEFAULT_USERS, user => user &&
+        [user.id, user.login, user.fullName, user.group, user.contact, user.passwordHash]
+          .every(value => typeof value === 'string'));
+    }
+
+    function readItems() {
+      return readList(ITEMS_KEY, DEMO_ITEMS, item => item &&
+        typeof item.id === 'string' && typeof item.title === 'string' &&
+        ['lost', 'found'].includes(item.type) && [item.type, 'returned'].includes(item.status));
+    }
+
+    function readSession() {
+      try {
+        const saved = localStorage.getItem(SESSION_KEY);
+        return saved === null ? DEFAULT_USERS[0].id : saved;
+      } catch {
+        return DEFAULT_USERS[0].id;
+      }
+    }
+
+    let users = readUsers();
+    let items = readItems();
+    let session = readSession();
+    let filter = 'all';
+    let pendingDelete = null;
+    let activeQuery = null;
+    let matchVersion = 0;
+    let toastTimer;
+    let publishing = false;
+    let registering = false;
+
+    const demoIds = new Set(DEMO_ITEMS.map(item => item.id));
+
+    function recordId(prefix) {
+      return prefix + '-' + crypto.getRandomValues(new Uint32Array(4)).join('-');
+    }
+
+    function getUser() {
+      return users.find(user => user.id === session);
+    }
+
+    function formatUserLabel(user) {
+      return user.group ? `${user.fullName} (${user.group})` : user.fullName;
+    }
+
+    function store(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function runLocked(action, onFailure) {
+      const guarded = async () => {
+        try {
+          await action();
+        } catch {
+          onFailure();
+        }
+      };
+      if (navigator.locks) {
+        return navigator.locks.request('lostly-local-data', guarded).catch(onFailure);
+      }
+      return guarded();
+    }
+
+    function makeElement(tag, className, label) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (label !== undefined) node.textContent = label;
+      return node;
+    }
+
+    function button(label, className, handler) {
+      const node = makeElement('button', className, label);
+      node.type = 'button';
+      node.addEventListener('click', handler);
+      return node;
+    }
+
+    function showToast(message) {
+      const toast = el('toast');
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    }
+
+    function showError(box, message, field) {
+      box.textContent = message;
+      box.hidden = false;
+      if (field) field.focus();
+    }
+
+    function clearError(box) {
+      box.hidden = true;
+      box.textContent = '';
+    }
+
+    function makePhotoPicker({ input, preview, image, info, remove, submit, error, onChange }) {
+      let version = 0;
+      let data = '';
+      let failure = '';
+      let loading = false;
+
+      function setPreview(url, label) {
+        image.hidden = !url;
+        if (url) image.src = url;
+        else image.removeAttribute('src');
+        info.textContent = label;
+        preview.hidden = !label;
+      }
+
+      function clear() {
+        version++;
+        data = '';
+        failure = '';
+        loading = false;
+        submit.disabled = false;
+        input.value = '';
+        setPreview('', '');
+        if (onChange) onChange();
+      }
+
+      input.addEventListener('change', async () => {
+        const file = input.files[0];
+        if (!file) {
+          clear();
+          clearError(error);
+          return;
+        }
+
+        const selection = ++version;
+        data = '';
+        failure = '';
+        loading = true;
+        submit.disabled = true;
+        clearError(error);
+        setPreview('', 'Подготавливаем фото…');
+        if (onChange) onChange();
+        try {
+          const photo = await compressImageFile(file);
+          if (selection !== version) return;
+          data = photo.dataUrl;
+          const kilobytes = Math.max(1, Math.round(data.split(',')[1].length * 0.75 / 1024));
+          setPreview(data, `${photo.width} × ${photo.height} px · около ${kilobytes} КБ`);
+        } catch (err) {
+          if (selection !== version) return;
+          failure = err.message;
+          setPreview('', 'Файл не принят');
+          showError(error, failure, input);
+        } finally {
+          if (selection === version) {
+            loading = false;
+            submit.disabled = false;
+          }
+        }
+      });
+
+      remove.addEventListener('click', () => {
+        clear();
+        clearError(error);
+        input.focus();
+      });
+
+      return {
+        clear,
+        fromCard(url, label) {
+          clear();
+          if (!isValidImageDataUrl(url)) return;
+          data = url;
+          setPreview(data, label);
+        },
+        ready() {
+          if (loading || failure) {
+            showError(error, failure || 'Дождитесь обработки фото.', input);
+            return false;
+          }
+          return true;
+        },
+        get data() { return data; }
+      };
+    }
+
+    const publicationPhoto = makePhotoPicker({
+      input: el('photoInput'), preview: el('photoPreviewBox'), image: el('photoPreviewImg'),
+      info: el('photoPreviewInfo'), remove: el('removePhotoBtn'), submit: el('publishButton'),
+      error: itemError
+    });
+    const lookupPhoto = makePhotoPicker({
+      input: el('matchPhoto'), preview: el('matchPreview'), image: el('matchPreviewImg'),
+      info: el('matchPreviewInfo'), remove: el('removeMatchPhoto'), submit: el('matchButton'),
+      error: matchError, onChange: invalidateMatch
+    });
+
+    function messageForMatch(message) {
+      el('matchMessage').hidden = !message;
+      el('matchMessage').textContent = message;
+    }
+
+    function invalidateMatch() {
+      matchVersion++;
+      activeQuery = null;
+      clearDeleteConfirmation('matches');
+      el('matchResults').hidden = true;
+      el('matchList').replaceChildren();
+      messageForMatch('');
+    }
+
+    async function showMatches(query) {
+      const version = ++matchVersion;
+      clearDeleteConfirmation('matches');
+      el('matchResults').hidden = true;
+      messageForMatch('Подбираем совпадения…');
+      const candidates = items.filter(item =>
+        item.status !== 'returned' && item.type !== query.type && item.id !== query.sourceId
+      );
+      if (catalogSignatures.size > 0) {
+        const current = new Set(items.map(item => item.photo));
+        for (const photo of catalogSignatures.keys()) {
+          if (!current.has(photo)) catalogSignatures.delete(photo);
+        }
+      }
+      const queryPhoto = query.photo ? await photoSignature(query.photo) : null;
+      if (version !== matchVersion) return;
+      if (query.photo && !queryPhoto && !query.tokens.size && !query.building) {
+        messageForMatch('На снимке мало различимых деталей. Добавьте другое фото, описание или корпус.');
+        return;
+      }
+      const usableQuery = queryPhoto ? query : { ...query, photo: '' };
+      const ranked = (await Promise.all(
+        candidates.map(item => matchCandidate(usableQuery, queryPhoto, item))
+      )).filter(Boolean).sort((left, right) => right.score - left.score);
+      if (version !== matchVersion) return;
+
+      const hint = query.photo && !queryPhoto ? 'На снимке мало деталей. Поиск выполнен по другим полям. ' : '';
+      if (!ranked.length) {
+        messageForMatch(hint + 'Совпадений пока нет. Уточните описание, смените фото или проверьте каталог.');
+        return;
+      }
+      const resultCards = ranked.map(({ item, reasons }) => buildCard(item, 'matches', reasons));
+      el('matchList').replaceChildren(...resultCards);
+      el('matchCount').textContent = String(ranked.length);
+      el('matchResults').hidden = false;
+      messageForMatch(hint + 'Сверьте приметы и свяжитесь с автором объявления.');
+    }
+
+    function startMatch(sourceId = null) {
+      clearError(matchError);
+      if (!lookupPhoto.ready()) return;
+      const tokens = textTokens(matchDesc.value);
+      const building = matchBuilding.value;
+      const photo = lookupPhoto.data;
+      if (!tokens.size && !building && !photo) {
+        showError(matchError, 'Добавьте описание, фото или выберите место.', matchDesc);
+        return;
+      }
+      activeQuery = { type: matchForm.elements.matchType.value, tokens, building, photo, sourceId };
+      showMatches(activeQuery);
+    }
+
+    function matchFromCard(item, example = false) {
+      clearError(matchError);
+      matchForm.elements.matchType.value = example ? 'found' : item.type;
+      matchDesc.value = example ? 'Белый адаптер USB-C 65W, аудитория 304' :
+        [item.title, item.desc].filter(Boolean).join('. ').slice(0, 330);
+      matchBuilding.value = item.building || '';
+      lookupPhoto.fromCard(item.photo, example ? 'Учебный снимок из каталога' : 'Фото из объявления');
+      el('matchHeading').focus();
+      startMatch(example ? null : item.id);
+    }
+
+    matchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      startMatch();
+    });
+    for (const field of [matchDesc, matchBuilding, ...matchForm.querySelectorAll('input[type="radio"]')]) {
+      field.addEventListener('input', () => {
+        invalidateMatch();
+        clearError(matchError);
+      });
+    }
+    el('tryExample').addEventListener('click', () => matchFromCard(DEMO_ITEMS[1], true));
+    el('clearMatch').addEventListener('click', () => {
+      matchForm.reset();
+      lookupPhoto.clear();
+      clearError(matchError);
+      matchDesc.focus();
+    });
+
+    function showPhoto(title, dataUrl) {
+      if (!isValidImageDataUrl(dataUrl) || photoModal.open) return;
+      el('photoModalTitle').textContent = title;
+      el('photoModalImg').src = dataUrl;
+      photoModal.showModal();
+      el('closePhotoModalBtn').focus();
+    }
+    el('closePhotoModalBtn').addEventListener('click', () => photoModal.close());
+    photoModal.addEventListener('close', () => el('photoModalImg').removeAttribute('src'));
+
+    function switchAuthTab(mode) {
+      const login = mode === 'login';
+      for (const [id, pressed] of [['tabLogin', login], ['tabRegister', !login]]) {
+        el(id).classList.toggle('active', pressed);
+        el(id).setAttribute('aria-pressed', String(pressed));
+      }
+      loginForm.hidden = !login;
+      registerForm.hidden = login;
+      (login ? el('loginInput') : el('regNameInput')).focus();
+    }
+
+    function openAuth(mode = 'login') {
+      clearError(loginError);
+      clearError(registerError);
+      if (!authModal.open) authModal.showModal();
+      switchAuthTab(mode);
+    }
+
+    el('tabLogin').addEventListener('click', () => switchAuthTab('login'));
+    el('tabRegister').addEventListener('click', () => switchAuthTab('register'));
+    el('guestLoginBtn').addEventListener('click', () => openAuth());
+    el('guestRegisterBtn').addEventListener('click', () => openAuth('register'));
+    el('closeAuthModalBtn').addEventListener('click', () => authModal.close());
+    authModal.addEventListener('close', () => {
+      el('loginPassInput').value = '';
+      el('regPassInput').value = '';
+      el('regPassConfirmInput').value = '';
+    });
+
+    function syncAuthUI(resetDraft = false) {
+      const user = getUser();
+      if (resetDraft) {
+        itemForm.reset();
+        publicationPhoto.clear();
+        clearError(itemError);
+        pendingDelete = null;
+      }
+      const account = el('headerAccountArea');
+      const restore = button('Восстановить демо', 'btn-secondary', restoreDemo);
+      if (user) {
+        account.replaceChildren(
+          makeElement('span', 'user-pill', formatUserLabel(user)),
+          button('Сменить аккаунт', 'btn-secondary', () => openAuth()),
+          button('Выйти', 'btn-secondary', () => signIn(null)),
+          restore
+        );
+        el('authorHint').textContent = 'Автор объявления: ' + formatUserLabel(user);
+        if (resetDraft || !contactInput.value.trim()) contactInput.value = user.contact;
+      } else {
+        account.replaceChildren(
+          makeElement('span', 'user-pill guest', 'Гость'),
+          button('Войти', 'btn-blue-sm', () => openAuth()),
+          button('Регистрация', 'btn-secondary', () => openAuth('register')),
+          restore
+        );
+        el('authorHint').textContent = 'В гостевом режиме доступны поиск и просмотр.';
+      }
+      el('guestLockBox').hidden = Boolean(user);
+      itemForm.hidden = !user;
+    }
+
+    function changeAccount(user) {
+      const current = user ? user.id : 'guest';
+      localStorage.setItem(SESSION_KEY, current);
+      const changed = session !== current;
+      session = current;
+      if (authModal.open) authModal.close();
+      syncAuthUI(changed);
+      renderCatalog();
+      if (activeQuery) showMatches(activeQuery);
+      if (user) titleInput.focus({ preventScroll: true });
+      else el('headerAccountArea').querySelector('button').focus();
+      showToast(user ? 'Вы вошли как ' + formatUserLabel(user) : 'Вы вышли из аккаунта');
+    }
+
+    function signIn(id) {
+      return runLocked(() => {
+        users = readUsers();
+        items = readItems();
+        const user = users.find(account => account.id === id);
+        if (id && !user) {
+          showError(loginError, 'Аккаунт недоступен.');
+          return;
+        }
+        changeAccount(user);
+      }, () => {
+        if (authModal.open) showError(loginError, 'Браузер не сохранил вход. Проверьте доступ к хранилищу.');
+        else showToast('Браузер не сохранил выход. Повторите попытку.');
+      });
+    }
+
+    document.querySelectorAll('[data-demo-login]').forEach(node => {
+      node.addEventListener('click', () => {
+        const account = DEFAULT_USERS.find(user => user.login === node.dataset.demoLogin);
+        signIn(account.id);
+      });
+    });
+
+    loginForm.addEventListener('submit', event => {
+      event.preventDefault();
+      clearError(loginError);
+      const login = el('loginInput').value.trim().toLowerCase();
+      const password = el('loginPassInput').value;
+      const account = readUsers().find(user => user.login.toLowerCase() === login);
+      if (!login) showError(loginError, 'Введите логин.', el('loginInput'));
+      else if (!account || account.passwordHash !== hashPassword(password)) {
+        showError(loginError, 'Неверный логин или пароль.', el('loginPassInput'));
+      } else {
+        signIn(account.id);
+      }
+    });
+
+    registerForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (registering) return;
+      clearError(registerError);
+      const fullName = el('regNameInput').value.trim();
+      const group = el('regGroupInput').value.trim();
+      const contact = el('regContactInput').value.trim();
+      const login = el('regLoginInput').value.trim();
+      const password = el('regPassInput').value;
+
+      const invalid = [
+        [!fullName, 'Укажите имя и фамилию.', 'regNameInput'],
+        [!group, 'Укажите учебную группу МАИ.', 'regGroupInput'],
+        [!contact, 'Укажите контакт по умолчанию.', 'regContactInput'],
+        [login.length < 3 || /\s/.test(login), 'Введите логин из 3 или более символов без пробелов.', 'regLoginInput'],
+        [password.trim().length < 4, 'Введите пароль из 4 или более символов.', 'regPassInput'],
+        [password !== el('regPassConfirmInput').value, 'Пароли не совпадают.', 'regPassConfirmInput']
+      ].find(([invalid]) => invalid);
+      if (invalid) {
+        showError(registerError, invalid[1], el(invalid[2]));
+        return;
+      }
+
+      registering = true;
+      try {
+        await runLocked(() => {
+          const previous = readUsers();
+          if (previous.some(user => user.login.toLowerCase() === login.toLowerCase())) {
+            showError(registerError, 'Этот логин уже занят.', el('regLoginInput'));
+            return;
+          }
+
+          const user = {
+            id: recordId('user'),
+            fullName, group, contact, login,
+            passwordHash: hashPassword(password)
+          };
+          const next = [...previous, user];
+          store(USERS_KEY, next);
+          users = next;
+          try {
+            items = readItems();
+            changeAccount(user);
+            registerForm.reset();
+          } catch {
+            showError(registerError, 'Аккаунт сохранён. Выполните вход через вкладку «Вход».');
+          }
+        }, () => showError(registerError, 'Аккаунт не сохранён. Проверьте доступ к хранилищу.'));
+      } finally {
+        registering = false;
+      }
+    });
+
+    function commitItems(next) {
+      store(ITEMS_KEY, next);
+      items = next;
+      pendingDelete = null;
+      renderCatalog();
+      if (activeQuery) showMatches(activeQuery);
+    }
+
+    function restoreDemo() {
+      runLocked(() => {
+        const personal = readItems().filter(item => !demoIds.has(item.id));
+        commitItems([...personal, ...structuredClone(DEMO_ITEMS)]);
+        showToast('6 учебных объявлений восстановлены. Ваши карточки сохранены.');
+      }, () => showToast('Демо-данные не записаны. Проверьте доступ к хранилищу.'));
+    }
+
+    function adjustItem(id, action) {
+      runLocked(() => {
+        const catalog = readItems();
+        const item = catalog.find(record => record.id === id);
+        if (!item || readSession() !== item.authorId) {
+          if (session !== readSession()) {
+            session = readSession();
+            users = readUsers();
+            syncAuthUI(true);
+          }
+          items = catalog;
+          pendingDelete = null;
+          renderCatalog();
+          if (activeQuery) showMatches(activeQuery);
+          showToast('Менять карточку может её автор.');
+          return;
+        }
+
+        if (action === 'delete') {
+          commitItems(catalog.filter(record => record.id !== id));
+          showToast('Объявление удалено.');
+        } else {
+          const status = item.status === 'returned' ? item.type : 'returned';
+          commitItems(catalog.map(record => record.id === id ? { ...record, status } : record));
+          showToast(status === 'returned' ? 'Вещь отмечена как возвращённая.' : 'Объявление снова активно.');
+        }
+        if (activeQuery && action === 'delete') el('matchHeading').focus({ preventScroll: true });
+      }, () => showToast('Изменение не сохранено. Проверьте доступ к хранилищу.'));
+    }
+
+    function clearDeleteConfirmation(area) {
+      if (!pendingDelete || (area && pendingDelete.area !== area)) return;
+      pendingDelete.button.textContent = 'Удалить';
+      pendingDelete.cancel.remove();
+      pendingDelete = null;
+    }
+
+    function buildCard(item, area, reasons = []) {
+      const returned = item.status === 'returned';
+      const user = getUser();
+      const owner = Boolean(user && user.id === item.authorId);
+      const hasPhoto = isValidImageDataUrl(item.photo);
+      const card = makeElement('article', 'item-card' + (returned ? ' returned' : ''));
+      card.dataset.itemId = item.id;
+      const statusLabels = { lost: 'Потеряно', found: 'Найдено', returned: 'Возвращено' };
+      const badges = makeElement('div', 'badges');
+      badges.append(makeElement('span', 'badge badge-' + item.status, statusLabels[item.status]));
+      if (item.building) badges.append(makeElement('span', 'badge badge-loc', item.building));
+      if (item.category) badges.append(makeElement('span', 'badge badge-loc', item.category));
+      if (owner) badges.append(makeElement('span', 'badge badge-mine', 'Ваше объявление'));
+
+      const top = makeElement('div', 'item-top');
+      const date = makeElement('time', 'item-date', item.date || '');
+      if (item.date) date.dateTime = item.date;
+      top.append(badges, date);
+      const layout = makeElement('div', 'item-body-grid' + (hasPhoto ? ' has-photo' : ''));
+      const text = makeElement('div', 'item-text-col');
+      text.append(makeElement('h3', 'item-title', item.title));
+      if (item.desc) text.append(makeElement('p', 'item-desc', item.desc));
+      layout.append(text);
+
+      if (hasPhoto) {
+        const zoom = button('', 'item-photo-btn', () => showPhoto(item.title, item.photo));
+        zoom.setAttribute('aria-label', 'Увеличить фото: ' + item.title);
+        const image = makeElement('img', 'item-photo');
+        image.alt = 'Фото: ' + item.title;
+        image.loading = 'lazy';
+        image.src = item.photo;
+        zoom.append(image);
+        layout.append(zoom);
+      }
+
+      const footer = makeElement('div', 'item-footer');
+      const metadata = makeElement('div', 'meta-col');
+      const contact = makeElement('span', 'contact-text');
+      contact.append(makeElement('strong', '', 'Связь: '), document.createTextNode(item.contact || 'Контакт не указан'));
+      metadata.append(contact, makeElement('span', 'author-text', 'Автор: ' + (item.authorName || 'Студент МАИ')));
+      footer.append(metadata);
+
+      const actions = makeElement('div', 'card-actions');
+      if (!returned && area === 'catalog') {
+        actions.append(button('Подобрать пару', 'btn-secondary', () => matchFromCard(item)));
+      }
+      if (owner) {
+        const status = button(returned ? 'Вернуть в активные' : 'Отметить как возвращено',
+          'btn-action' + (returned ? ' reopen' : ''), () => adjustItem(item.id, 'status'));
+        const deletion = button('Удалить', 'btn-delete', () => {
+          if (pendingDelete?.id === item.id && pendingDelete?.area === area) {
+            adjustItem(item.id, 'delete');
+          } else {
+            clearDeleteConfirmation();
+            deletion.textContent = 'Подтвердить удаление';
+            const cancel = button('Отмена', 'btn-secondary', () => {
+              clearDeleteConfirmation();
+              deletion.focus();
+            });
+            deletion.after(cancel);
+            pendingDelete = { id: item.id, area, button: deletion, cancel };
+          }
+        });
+        actions.append(status, deletion);
+      }
+      if (actions.childElementCount) footer.append(actions);
+      card.append(top, layout);
+      if (reasons.length) card.append(makeElement('p', 'match-reasons', reasons.join(' · ')));
+      card.append(footer);
+      return card;
+    }
+
+    function resetCatalogFilters() {
+      filter = 'all';
+      searchInput.value = '';
+      filterBuilding.value = 'all';
+      renderCatalog();
+      searchInput.focus();
+    }
+
+    function renderCatalog() {
+      const total = items.length;
+      const returned = items.filter(item => item.status === 'returned').length;
+      el('statTotal').textContent = total;
+      el('statActive').textContent = total - returned;
+      el('statReturned').textContent = returned;
+      for (const tab of statusTabs) {
+        const selected = tab.dataset.status === filter;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-pressed', String(selected));
+      }
+
+      clearDeleteConfirmation('catalog');
+      const user = getUser();
+      const query = searchInput.value.trim().toLowerCase().replaceAll('ё', 'е');
+      const building = filterBuilding.value;
+      const visible = items.filter(item => {
+        if (filter === 'mine' && (!user || item.authorId !== user.id)) return false;
+        if (filter !== 'mine' && filter !== 'all' && item.status !== filter) return false;
+        if (building !== 'all' && item.building !== building) return false;
+        return !query || [item.title, item.desc, item.category, item.authorName, item.building].some(
+          value => typeof value === 'string' && value.toLowerCase().replaceAll('ё', 'е').includes(query)
+        );
+      });
+      if (visible.length) {
+        itemsList.replaceChildren(...visible.map(item => buildCard(item, 'catalog')));
+        return;
+      }
+      const empty = makeElement('div', 'empty-state');
+      if (filter === 'mine' && !user) {
+        empty.append(makeElement('p', '', 'Войдите, чтобы увидеть свои объявления.'),
+          button('Войти или зарегистрироваться', 'btn-blue-sm', () => openAuth()));
+      } else {
+        const message = total ? 'По выбранным параметрам объявлений нет.' : 'В каталоге пока нет объявлений.';
+        empty.append(makeElement('p', '', message));
+        if (filter !== 'all' || query || building !== 'all') {
+          empty.append(button('Показать все объявления', 'btn-secondary', resetCatalogFilters));
+        }
+      }
+      itemsList.replaceChildren(empty);
+    }
+
+    itemForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (publishing) return;
+      clearError(itemError);
+      if (readSession() !== session) {
+        syncFromStorage();
+        showToast('Аккаунт изменился. Проверьте автора и отправьте объявление заново.');
+        return;
+      }
+      const user = getUser();
+      if (!user) {
+        openAuth();
+        return;
+      }
+      if (!publicationPhoto.ready()) return;
+
+      const type = itemForm.elements.itemType.value;
+      const title = titleInput.value.trim();
+      const building = buildingSelect.value;
+      const contact = contactInput.value.trim();
+      const invalid = [
+        [!title, 'Введите название вещи.', titleInput],
+        [title.length > 80, 'Название должно содержать не более 80 символов.', titleInput],
+        [!building, 'Выберите корпус или место.', buildingSelect],
+        [!contact, 'Укажите контакт для связи.', contactInput]
+      ].find(([invalid]) => invalid);
+      if (invalid) {
+        showError(itemError, invalid[1], invalid[2]);
+        return;
+      }
+
+      const date = new Date();
+      const item = {
+        id: recordId('item'), authorId: user.id, authorName: formatUserLabel(user),
+        type, status: type, title, building, category: categorySelect.value,
+        desc: descInput.value.trim(), contact, photo: publicationPhoto.data,
+        date: [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+          .map(value => String(value).padStart(2, '0')).join('-')
+      };
+
+      publishing = true;
+      try {
+        await runLocked(() => {
+          if (readSession() !== user.id) {
+            syncFromStorage();
+            showToast('Аккаунт изменился. Проверьте автора и отправьте объявление заново.');
+            return;
+          }
+          commitItems([item, ...readItems()]);
+          titleInput.value = '';
+          descInput.value = '';
+          publicationPhoto.clear();
+          contactInput.value = user.contact;
+          showToast('Объявление опубликовано.');
+          matchFromCard(item);
+        }, () => showError(itemError, 'Не удалось сохранить объявление. Проверьте хранилище или уберите фото.'));
+      } finally {
+        publishing = false;
+      }
+    });
+
+    searchInput.addEventListener('input', renderCatalog);
+    filterBuilding.addEventListener('change', renderCatalog);
+    statusTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filter = tab.dataset.status;
+        renderCatalog();
+      });
+    });
+
+    function syncFromStorage() {
+      const nextSession = readSession();
+      const changed = session !== nextSession;
+      session = nextSession;
+      users = readUsers();
+      items = readItems();
+      if (changed) syncAuthUI(true);
+      renderCatalog();
+      if (activeQuery) showMatches(activeQuery);
+    }
+
+    window.addEventListener('storage', event => {
+      if ([null, USERS_KEY, ITEMS_KEY, SESSION_KEY].includes(event.key)) syncFromStorage();
+    });
+
+    syncAuthUI();
+    renderCatalog();
+  </script>
+</body>
+</html>
