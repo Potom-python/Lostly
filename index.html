@@ -2059,7 +2059,7 @@
       }, () => showToast('Демо-данные не записаны. Проверьте доступ к хранилищу.'));
     }
 
-    function adjustItem(id, action) {
+    function adjustItem(id, action, trigger) {
       runLocked(() => {
         const catalog = readItems();
         const item = catalog.find(record => record.id === id);
@@ -2082,7 +2082,16 @@
           showToast('Объявление удалено.');
         } else {
           const status = item.status === 'returned' ? item.type : 'returned';
+          const restoreFocus = trigger === document.activeElement;
+          const fromCatalog = trigger.closest('#itemsList');
           commitItems(catalog.map(record => record.id === id ? { ...record, status } : record));
+          if (restoreFocus) {
+            const sameButton = fromCatalog && fromCatalog.querySelector(
+              `[data-item-id="${CSS.escape(id)}"] .btn-action`
+            );
+            const fallback = fromCatalog ? document.querySelector('.tab-btn.active') : el('matchHeading');
+            (sameButton || fallback).focus();
+          }
           showToast(status === 'returned' ? 'Вещь отмечена как возвращённая.' : 'Объявление снова активно.');
         }
         if (activeQuery && action === 'delete') el('matchHeading').focus({ preventScroll: true });
@@ -2144,7 +2153,7 @@
       }
       if (owner) {
         const status = button(returned ? 'Вернуть в активные' : 'Отметить как возвращено',
-          'btn-action' + (returned ? ' reopen' : ''), () => adjustItem(item.id, 'status'));
+          'btn-action' + (returned ? ' reopen' : ''), event => adjustItem(item.id, 'status', event.currentTarget));
         const deletion = button('Удалить', 'btn-delete', () => {
           if (pendingDelete?.id === item.id && pendingDelete?.area === area) {
             adjustItem(item.id, 'delete');
