@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Проверяет прототип index.html веб-сервиса «Lostly» по spec.md и ui.md и фиксирует результаты в review.md.
+description: Проверяет прототип index.html веб-сервиса «Lostly бюро находок МАИ» по spec.md и ui.md и фиксирует результаты в review.md.
 ---
 # Тестировщик
 1. Прочитай spec.md, ui.md и index.html.
